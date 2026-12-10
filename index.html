@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GESTISQ | Seguridad, Ambiente, Calidad y Tecnología</title>
+<meta name="description" content="GESTISQ Soluciones Integrales S.A.C.: consultoría SSOMA, sistemas de gestión ISO, supervisión de campo, telecomunicaciones, seguridad electrónica, alquiler de equipos y EPP.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Heebo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Colores del logo: cambia aquí y se actualiza toda la web */
+  :root{--acento:#c4651f;--oscuro:#06294f;--verde:#5d7d4b;--gris:#e9edf2;--texto:#505866}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Heebo,sans-serif;color:var(--texto);line-height:1.65;overflow-x:hidden}
+  h1,h2,h3,.logo{font-family:"DM Sans",sans-serif;line-height:1.25}
+  a{color:inherit;text-decoration:none}
+  [hidden]{display:none!important}
+  section{padding:80px 0}
+  section,.tarjeta{scroll-margin-top:80px}
+  .wrap{width:min(1100px,90%);margin:0 auto}
+  .centro{text-align:center}
+  .etiqueta{display:inline-block;background:var(--oscuro);color:#fff;font:700 13px "DM Sans";letter-spacing:3px;padding:6px 14px;text-transform:uppercase}
+  h2{color:var(--oscuro);font-size:clamp(22px,3vw,30px);margin:18px 0 40px;text-transform:uppercase}
+  .boton{display:inline-block;background:var(--acento);color:#fff;font:700 13px "DM Sans";letter-spacing:2px;padding:15px 30px;border:2px solid var(--acento);cursor:pointer;text-transform:uppercase;transition:.25s}
+  .boton:hover{background:var(--oscuro);border-color:var(--oscuro)}
+
+  header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 8px #0001}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--oscuro)}
+  .logo svg{width:60px;height:38px}
+  .logo span{letter-spacing:4px}
+  #menuBtn{background:var(--acento);color:#fff;border:0;width:40px;height:40px;font-size:20px;cursor:pointer;display:none}
+  nav{display:flex;gap:28px;font:700 13px "DM Sans";letter-spacing:1px;align-items:center}
+  nav a:hover{color:var(--acento)}
+  .sub{position:relative}
+  .sub ul{display:none;position:absolute;top:100%;left:-18px;width:340px;max-height:75vh;overflow:auto;background:#fff;list-style:none;box-shadow:0 8px 24px #0002;border-top:3px solid var(--acento)}
+  .sub li a{display:block;padding:8px 18px}
+  .sub:hover ul,.sub:focus-within ul{display:block}
+
+  .carrusel{position:relative;height:min(72vh,560px);min-height:420px;padding:0;overflow:hidden;color:#fff}
+  .slide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;visibility:hidden;transition:.7s;background-size:cover;background-position:center}
+  .slide.activo{opacity:1;visibility:visible}
+  .slide h1{font-size:clamp(24px,3.6vw,40px);max-width:780px;margin:0 auto 20px}
+  .slide p{max-width:620px;margin:0 auto 30px;font-size:17px}
+  .slide a{display:inline-block;border:2px solid #fff;padding:13px 28px;font:700 13px "DM Sans";letter-spacing:2px}
+  .slide a:hover{background:#fff;color:var(--oscuro)}
+  .slide .wrap{padding:0 30px}
+  .flecha{position:absolute;top:50%;translate:0 -50%;background:none;border:0;color:#fff;font-size:44px;cursor:pointer;padding:10px;z-index:2}
+  .flecha.izq{left:8px}.flecha.der{right:8px}
+
+  #servicios{background:var(--gris)}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;align-items:start;text-align:left;margin-bottom:45px}
+  .tarjeta{background:#fff;padding:0 30px 30px;display:flex;flex-direction:column;gap:18px;transition:.3s;border-bottom:4px solid var(--verde)}
+  .tarjeta img{display:block;width:calc(100% + 60px);margin:0 -30px;aspect-ratio:5/3;object-fit:cover;background:var(--oscuro)}
+  .tarjeta svg{position:relative;margin-top:-47px;width:58px;height:58px;padding:10px;background:#fff;border-radius:50%;box-shadow:0 4px 12px #0002;stroke:var(--acento);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .tarjeta h3{color:var(--oscuro);font-size:19px;min-height:2.5em}
+  .tarjeta summary{cursor:pointer;font:700 12px "DM Sans";letter-spacing:2px;color:var(--oscuro)}
+  .tarjeta ul{padding:10px 0 0 18px;font-size:15px}
+  .tarjeta>a{color:var(--acento);font:700 12px "DM Sans";letter-spacing:2px}
+  .tarjeta:hover{box-shadow:0 12px 28px #06294f26;translate:0 -4px;border-color:var(--acento)}
+
+  .nosotros{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .nosotros h2{margin:0 0 18px}
+  .rasgo{margin:24px 0}
+  .rasgo h3{color:var(--acento);font-size:19px;margin-bottom:4px}
+  .marca{width:100%;max-width:460px;justify-self:center;border-radius:50%}
+
+  .suscribe{background:var(--oscuro);color:#fff;padding:55px 0}
+  .suscribe h2{color:#fff;margin:0 0 24px;text-transform:none}
+  .suscribe form{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .suscribe input,.suscribe select{padding:14px;border:0;width:min(300px,100%);font:inherit;background:#fff}
+  .suscribe .boton:hover{background:#fff;border-color:#fff;color:var(--oscuro)}
+
+  footer{background:#041a33;color:#b8c2d0;padding:55px 0 20px;font-size:14px}
+  footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:35px}
+  footer h3{color:#fff;font-size:16px;margin-bottom:12px}
+  footer .cols a{display:block}
+  footer a:hover{color:var(--acento)}
+  .copy{border-top:1px solid #ffffff22;margin-top:35px;padding-top:18px;text-align:center}
+
+  .wsp{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px #0004}
+  .wsp svg{width:32px;height:32px;fill:#fff}
+
+  @media(max-width:900px){
+    #menuBtn{display:block}
+    nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:10px 5%;box-shadow:0 10px 20px #0002;max-height:calc(100vh - 70px);overflow:auto}
+    nav.abierto{display:flex}
+    nav>a,.sub>a{padding:10px 0;display:block}
+    .sub ul{display:block;position:static;width:auto;max-height:none;box-shadow:none;border:0}
+    .sub li a{padding:6px 14px;font-weight:400}
+    .nosotros{grid-template-columns:1fr}
+    .tarjeta h3{min-height:0}
+    section{padding:55px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="GESTISQ, inicio">
+      <svg viewBox="0 0 100 62" aria-hidden="true"><path fill="#5d7d4b" d="M7 54Q24 38 36 51zM64 51Q78 40 93 54z"/><path fill="#06294f" d="M0 57Q50 50 100 57v2Q50 54 0 59zM37 25h5v30h-5zM48 3h6v52h-6zM60 35h5v20h-5z"/><path fill="#c4651f" d="M64 12l9 9-9 9-9-9z"/></svg>
+      <span>GESTISQ</span>
+    </a>
+    <button id="menuBtn" aria-label="Abrir menú">&#9776;</button>
+    <nav id="menu">
+      <a href="#inicio">INICIO</a>
+      <div class="sub">
+        <a href="#servicios">SERVICIOS ▾</a>
+        <ul id="subServicios"></ul>
+      </div>
+      <a href="#nosotros">NOSOTROS</a>
+      <a href="#contacto">CONTACTO</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Fotos de Unsplash (uso libre). Para usar fotos propias cambia cada url(...) por url(img/foto1.jpg) -->
+<section class="carrusel" id="inicio">
+  <div class="slide activo" style="background-image:linear-gradient(#06294fb3,#06294f80),url(https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=70)">
+    <div class="wrap"><h1>Consultoría SSOMA para trabajar seguro y cumplir</h1><p>Seguridad y salud en el trabajo, prevención de riesgos, medio ambiente y sistemas integrados de gestión.</p><a href="#servicios">SABER MÁS</a></div>
+  </div>
+  <div class="slide" style="background-image:linear-gradient(#06294fb3,#06294f80),url(https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=70)">
+    <div class="wrap"><h1>Sistemas de gestión y calidad que funcionan en la práctica</h1><p>Implementación y mantenimiento de ISO 9001, ISO 14001 e ISO 45001, auditorías y mejora continua.</p><a href="#servicios">SABER MÁS</a></div>
+  </div>
+  <div class="slide" style="background-image:linear-gradient(#06294fb3,#06294f80),url(https://images.unsplash.com/photo-1594915440248-1e419eba6611?auto=format&fit=crop&w=1600&q=70)">
+    <div class="wrap"><h1>Telecomunicaciones y seguridad electrónica</h1><p>Cableado estructurado, fibra óptica, redes de datos y sistemas de seguridad electrónica.</p><a href="#servicios">SABER MÁS</a></div>
+  </div>
+  <div class="slide" style="background-image:linear-gradient(#06294fb3,#06294f80),url(https://images.unsplash.com/photo-1768158988512-ad31657fe5b8?auto=format&fit=crop&w=1600&q=70)">
+    <div class="wrap"><h1>EPP, equipos e instrumentos para tu operación</h1><p>Equipos de protección, señalización y alquiler de certificadores y equipos de medición.</p><a href="#servicios">SABER MÁS</a></div>
+  </div>
+  <button class="flecha izq" aria-label="Anterior">&#8249;</button>
+  <button class="flecha der" aria-label="Siguiente">&#8250;</button>
+</section>
+
+<section id="servicios" class="centro">
+  <div class="wrap">
+    <span class="etiqueta">Nuestros servicios</span>
+    <h2>¿Cómo podemos ayudarte?</h2>
+    <div class="rejilla" id="rejilla"></div>
+    <a class="boton pide" data-asunto="sus servicios" href="#contacto">Solicita una cotización</a>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="wrap nosotros">
+    <div>
+      <h2>Nosotros</h2>
+      <p><b>GESTISQ SOLUCIONES INTEGRALES S.A.C.</b> brinda consultoría, implementación, supervisión y servicios especializados en Seguridad, Salud en el Trabajo, Medio Ambiente, Calidad, Telecomunicaciones y Seguridad Electrónica.</p>
+      <div class="rasgo"><h3>Soluciones integrales</h3><p>Consultoría, personal de campo, equipos y tecnología con un solo proveedor.</p></div>
+      <div class="rasgo"><h3>Profesionales especializados</h3><p>Supervisores, prevencionistas, inspectores y técnicos para tus proyectos y obras.</p></div>
+      <div class="rasgo"><h3>Apoyo en tecnología</h3><p>Herramientas digitales para controlar inspecciones, observaciones y documentos.</p></div>
+      <a class="boton pide" data-asunto="GESTISQ" href="#contacto">Conversemos</a>
+    </div>
+    <img class="marca" src="img/logo.webp" alt="Logo GESTISQ: Seguridad, Ambiente, Calidad y Tecnología">
+  </div>
+</section>
+
+<section class="suscribe centro" id="contacto">
+  <div class="wrap">
+    <h2>Cuéntanos qué necesitas</h2>
+    <form id="form">
+      <input name="nombre" placeholder="Nombre o empresa" aria-label="Nombre o empresa" required>
+      <select name="servicio" id="selServicio" aria-label="Servicio" required><option value="">Elige un servicio</option></select>
+      <button class="boton">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>GESTISQ</h3><p>Seguridad · Ambiente · Calidad · Tecnología</p></div>
+      <div id="datos"><h3>Contacto</h3><p data-cfg="direccion"></p><p data-cfg="telefono"></p><p data-cfg="correo"></p></div>
+      <div><h3>Enlaces</h3><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></div>
+    </div>
+    <p class="copy">© <span id="anio"></span> GESTISQ SOLUCIONES INTEGRALES S.A.C. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<a class="wsp pide" data-asunto="sus servicios" href="#contacto" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.200-1.400A10 10 0 1012 2zm0 18.200a8.200 8.200 0 01-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1112 20.200zm4.500-6.100c-.2-.1-1.5-.7-1.700-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.100a6.700 6.700 0 01-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 2.900 2.900 0 00-.9 2.200c0 1.300 1 2.600 1.100 2.700.1.2 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.5-.1 1.5-.6 1.700-1.2s.2-1.1.2-1.2-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+// ===== DATOS DE CONTACTO: completa aquí (lo vacío no se muestra) =====
+const CFG = {
+  whatsapp: "51982175241",   // sin + ni espacios
+  telefono: "+51 982 175 241",
+  correo: "",
+  direccion: ""
+};
+
+// ===== SERVICIOS: [título, icono, detalle separado por ;] =====
+const SERVICIOS = [
+ ["Consultoría SSOMA","escudo","Seguridad y Salud en el Trabajo;Seguridad Industrial;Prevención de Riesgos;Medio Ambiente;Sistemas Integrados de Gestión"],
+ ["Sistemas de Gestión y Calidad","sello","Implementación y mantenimiento de sistemas de gestión;ISO 9001, ISO 14001, ISO 45001 y otros estándares aplicables;Procedimientos, matrices, protocolos y documentación;Auditorías y mejora continua"],
+ ["Medio Ambiente","hoja","Gestión ambiental;Supervisión ambiental;Cumplimiento de requisitos ambientales;Inspecciones y seguimiento"],
+ ["Supervisión de Campo","casco","Supervisores SSOMA;Prevencionistas;Supervisores de Calidad;Supervisores Ambientales;Coordinadores e inspectores especializados;Supervisión de proyectos y obras"],
+ ["Servicios Profesionales Especializados","equipo","Profesionales y técnicos especializados;Seguridad y Salud en el Trabajo;Calidad;Medio Ambiente;Telecomunicaciones;Seguridad electrónica;Supervisión y asistencia técnica"],
+ ["Auditorías, Inspecciones y Evaluaciones","check","Auditorías internas;Inspecciones de campo;Evaluaciones de cumplimiento;Diagnósticos;Levantamiento y seguimiento de observaciones;Verificaciones técnicas"],
+ ["Capacitación","birrete","Seguridad y Salud en el Trabajo;SSOMA;Calidad;Medio Ambiente;Sistemas de Gestión;Telecomunicaciones;Cableado estructurado y fibra óptica;Seguridad electrónica"],
+ ["Gestión Documental","carpeta","Elaboración y revisión de procedimientos;Protocolos y formatos;Matrices;Informes;Manuales;Expedientes;Control documental;Cierre documental de proyectos"],
+ ["Telecomunicaciones y Seguridad Electrónica","red","Cableado estructurado;Cableado UTP;Fibra óptica;Redes de datos;Pruebas y diagnóstico de cableado;Certificación de cableado cuando corresponda;Sistemas de seguridad electrónica;Instalación, configuración, supervisión y mantenimiento de sistemas"],
+ ["Alquiler de Equipos e Instrumentos Técnicos","medidor","Alquiler de certificadores de cableado UTP;Alquiler de equipos para certificación y pruebas de fibra óptica;Equipos de medición;Equipos de diagnóstico;Instrumentos y herramientas especializadas para telecomunicaciones y seguridad electrónica;Alquiler con o sin operador, según corresponda"],
+ ["Equipos de Protección Personal (EPP) y Seguridad Industrial","chaleco","Comercialización de EPP;Suministro de EPP;Distribución de EPP;Importación y exportación de EPP;Equipos de protección colectiva;Señalización de seguridad;Implementos de seguridad industrial;Accesorios y productos para Seguridad y Salud en el Trabajo"],
+ ["Soluciones Tecnológicas de Gestión","pantalla","Plataformas digitales;Software y herramientas de gestión;Gestión documental;Control de inspecciones;Seguimiento de observaciones;Gestión de SSOMA y Calidad;Soluciones tecnológicas para supervisión y control de proyectos"]
+];
+// Foto de cada servicio (id de Unsplash), en el mismo orden que SERVICIOS
+const FOTOS = [
+ "1587582423116-ec07293f0395","1565688534245-05d6b5be184a","1656955191722-f1a8ccd68740","1694521787193-9293daeddbaa",
+ "1778074762022-c33cc42f79ae","1762341104168-63ddb56e9805","1758691736067-b309ee3ef7b9","1631651693480-97f1132e333d",
+ "1544197150-b99a580bb7a8","1758101755915-462eddc23f57","1640236889794-424977d08dda","1551288049-bebda4e38f71"
+];
+const ICONOS = {
+ escudo:"M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5",
+ sello:"M12 3a6 6 0 100 12 6 6 0 000-12zM8.5 14L7 22l5-3 5 3-1.5-8M9.5 9l2 2 3-3.5",
+ hoja:"M5 19C3 9 10 4 21 4c0 11-6 17-14 14M4 21c3-6 7-9 12-11",
+ casco:"M3 18h18M5 18v-3a7 7 0 0114 0v3M10 8.5V5h4v3.5",
+ equipo:"M9 4.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 010 6.5M18 14.5c2.5.8 3.5 2.8 3.5 5.5",
+ check:"M8 4H5v17h14V4h-3M8 2.5h8V6H8zM8 13l2.5 2.5L16 10",
+ birrete:"M2 9l10-5 10 5-10 5zM6 11.5V17c3.5 3 8.5 3 12 0v-5.5M22 9v6",
+ carpeta:"M3 6h6l2 2h10v11H3zM7 12h10M7 15.5h7",
+ red:"M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4",
+ medidor:"M3 18a9 9 0 0118 0zM12 18l4-6M6 15l1 .7M12 9v2",
+ chaleco:"M8 3L4 6v15h16V6l-4-3-4 6zM12 9v12M4 15h16",
+ pantalla:"M3 4h18v12H3zM9 21h6M12 16v5M7 12l3-3 2 2 4-4"
+};
+
+const rejilla = document.getElementById("rejilla");
+SERVICIOS.forEach(([titulo, icono, detalle], i) => {
+  rejilla.insertAdjacentHTML("beforeend", `<article class="tarjeta" id="s${i}">
+    <img src="https://images.unsplash.com/photo-${FOTOS[i]}?auto=format&fit=crop&w=600&h=360&q=70" alt="${titulo}" loading="lazy">
+    <svg viewBox="0 0 24 24"><path d="${ICONOS[icono]}"/></svg><h3>${titulo}</h3>
+    <details><summary>VER DETALLE</summary><ul>${detalle.split(";").map(d => `<li>${d}</li>`).join("")}</ul></details>
+    <a class="pide" data-asunto="${titulo}" href="#contacto">COTIZAR →</a></article>`);
+  document.getElementById("subServicios").insertAdjacentHTML("beforeend", `<li><a href="#s${i}">${titulo}</a></li>`);
+  document.getElementById("selServicio").add(new Option(titulo));
+});
+
+document.querySelectorAll("[data-cfg]").forEach(e => { e.textContent = CFG[e.dataset.cfg]; e.hidden = !CFG[e.dataset.cfg]; });
+document.getElementById("datos").hidden = !(CFG.telefono || CFG.correo || CFG.direccion);
+document.getElementById("anio").textContent = new Date().getFullYear();
+
+const wa = texto => "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(texto);
+if (CFG.whatsapp) document.querySelectorAll(".pide").forEach(a => {
+  a.href = wa("Hola, quisiera información sobre " + a.dataset.asunto + ".");
+  a.target = "_blank"; a.rel = "noopener";
+});
+
+// Al elegir "Cotizar" sin número configurado, deja el servicio marcado en el formulario
+document.addEventListener("click", e => {
+  const a = e.target.closest(".tarjeta .pide");
+  if (a && !CFG.whatsapp) document.getElementById("selServicio").value = a.dataset.asunto;
+});
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  window.open(wa(`Hola, soy ${f.get("nombre")}. Quisiera información sobre ${f.get("servicio")}.`), "_blank", "noopener");
+});
+
+const menu = document.getElementById("menu");
+document.getElementById("menuBtn").onclick = () => menu.classList.toggle("abierto");
+menu.addEventListener("click", e => { if (e.target.tagName === "A") menu.classList.remove("abierto"); });
+
+const slides = document.querySelectorAll(".slide");
+let actual = 0, reloj;
+function ir(n){
+  slides[actual].classList.remove("activo");
+  actual = (n + slides.length) % slides.length;
+  slides[actual].classList.add("activo");
+  clearInterval(reloj); reloj = setInterval(() => ir(actual + 1), 6000);
+}
+document.querySelector(".izq").onclick = () => ir(actual - 1);
+document.querySelector(".der").onclick = () => ir(actual + 1);
+ir(0);
+</script>
+</body>
+</html>
